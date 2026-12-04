@@ -56,10 +56,21 @@ button,a{font:inherit}
 .scroll-cue{position:absolute;bottom:38px;left:5vw;display:flex;gap:12px;align-items:center;color:var(--cream);font-size:10px;letter-spacing:2px;text-transform:uppercase;text-decoration:none;z-index:2}
 .scroll-cue svg{color:var(--gold);animation:bob 1.8s infinite}
 @keyframes bob{50%{transform:translateY(5px)}}
-.hero-count{position:absolute;right:5vw;bottom:35px;z-index:2;display:flex;align-items:center;gap:12px;color:var(--muted);font-size:10px;line-height:1.3;text-transform:uppercase;letter-spacing:1px}
+.hero-count{position:absolute;right:calc(5vw + 70px);bottom:35px;z-index:2;display:flex;align-items:center;gap:12px;color:var(--muted);font-size:10px;line-height:1.3;text-transform:uppercase;letter-spacing:1px}
 .hero-count strong{font:56px Italiana,serif;color:var(--cream);font-weight:400}
 .music-toggle{position:absolute;right:5vw;top:92px;z-index:3;color:var(--cream);background:rgba(15,14,14,.5);border:1px solid rgba(245,240,232,.35);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:10px 14px;display:flex;align-items:center;gap:10px;font-size:9px;letter-spacing:1px;text-transform:uppercase;transition:background .3s,border-color .3s}
 .music-toggle:hover,.music-toggle.is-on{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.sound-fab{position:fixed;right:22px;bottom:calc(22px + env(safe-area-inset-bottom,0px));z-index:40;height:50px;width:50px;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center;gap:10px;background:rgba(15,14,14,.75);border:1px solid rgba(212,175,55,.6);color:var(--gold);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 10px 30px rgba(0,0,0,.45);font-size:9px;letter-spacing:1.6px;text-transform:uppercase;transition:background .3s,color .3s,transform .3s,padding .3s}
+.sound-fab:hover{transform:translateY(-2px)}
+.sound-fab .ic{width:18px;height:18px}
+.sound-fab .sound-bars{display:none}
+.sound-fab.is-on{background:var(--gold);color:var(--ink)}
+.sound-fab .fab-label{display:none}
+.sound-fab.is-on .sound-bars{display:flex}
+.sound-fab.is-on .mute-ic,.sound-fab.is-on .fab-label{display:none}
+.sound-fab.nudge:after{content:"";position:absolute;inset:-1px;border-radius:inherit;border:1px solid var(--gold);animation:fabRing 2s ease-out infinite;pointer-events:none}
+.sound-fab.is-on:after{display:none}
+@keyframes fabRing{from{transform:scale(1);opacity:.8}to{transform:scale(1.35);opacity:0}}
 .sound-bars{display:flex;gap:2px;align-items:end;height:13px}
 .sound-bars i{display:block;width:2px;height:7px;background:currentColor;animation:soundbar .8s ease-in-out infinite alternate}
 .sound-bars i:nth-child(2){height:12px;animation-delay:.2s}
@@ -164,7 +175,7 @@ button,a{font:inherit}
 .share-wa:hover{background:#edd27c;border-color:#edd27c}
 .share-message{display:block;color:var(--gold);font-size:10px;letter-spacing:1px;margin-top:18px;min-height:15px}
 
-.footer{border-top:1px solid var(--line);padding:32px 5vw;display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:10px;letter-spacing:1px}
+.footer{border-top:1px solid var(--line);padding:32px calc(5vw + 70px) 32px 5vw;display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:10px;letter-spacing:1px}
 .footer .monogram{color:var(--cream);font-size:22px}
 
 /* scroll reveal (stands in for framer-motion) */
@@ -204,7 +215,7 @@ html.lenis,html.lenis body{height:auto}
   .hero h1{font-size:clamp(75px,23vw,130px);letter-spacing:-4px}
   .hero-meta{flex-direction:column;gap:8px}
   .hero-meta .dot{display:none}
-  .hero-count{right:6vw}
+  .hero-count{right:auto;left:6vw;bottom:80px}
   .hero-count strong{font-size:40px}
   .scroll-cue{left:6vw}
   .music-toggle{top:82px;right:6vw}
@@ -234,7 +245,7 @@ html.lenis,html.lenis body{height:auto}
   .finale-caption{left:8vw;right:auto;bottom:40px}
   .finale-caption span{margin-left:8px}
   .share-card{padding:110px 20px 120px}
-  .footer{flex-wrap:wrap;gap:20px}
+  .footer{flex-wrap:wrap;gap:20px;padding:32px 6vw 100px}
   .footer p{order:3;width:100%;text-align:center}
 }
 @media(prefers-reduced-motion:reduce){
@@ -246,7 +257,8 @@ html.lenis,html.lenis body{height:auto}
 </head>
 <body>
 <div class="progress" id="progress"></div>
-<audio id="song" src="song.mp3" loop preload="none"></audio>
+<audio id="song" src="song.mp3" loop preload="auto" playsinline></audio>
+<button class="sound-fab nudge" id="musicToggle" type="button" aria-label="Turn music on" aria-pressed="false"><span class="sound-bars"><i></i><i></i><i></i></span><svg class="ic mute-ic" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" x2="16" y1="9" y2="15"/><line x1="16" x2="22" y1="9" y2="15"/></svg><span class="fab-label" id="musicLabel">Play music</span></button>
 <div class="site-shell">
   <nav class="nav">
     <a href="#top" class="monogram" aria-label="Back to top">A<span>✦</span>A</a>
@@ -272,7 +284,6 @@ html.lenis,html.lenis body{height:auto}
       </div>
       <a href="#celebration" class="scroll-cue"><span>Scroll to celebrate</span><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></a>
       <div class="hero-count" id="heroCount"><strong id="countNum">0</strong><span id="countLabel">days<br>to forever</span></div>
-      <button class="music-toggle" id="musicToggle" type="button"><span class="sound-bars"><i></i><i></i><i></i></span><span id="musicLabel">Play the mehfil</span></button>
     </section>
 
     <div class="marquee" aria-hidden="true">
@@ -424,17 +435,19 @@ html.lenis,html.lenis body{height:auto}
   // drop the hover delay once revealed so cards respond instantly
   document.addEventListener("transitionend",function(e){if(e.target.classList&&e.target.classList.contains("reveal")&&e.propertyName==="opacity")e.target.style.transitionDelay="";});
 
-  // music: on by default — starts at load if the browser allows, else on the first tap/key
-  var song=document.getElementById("song"),mBtn=document.getElementById("musicToggle"),mLab=document.getElementById("musicLabel"),userPaused=false,fadeT;
-  function ui(on){mBtn.classList.toggle("is-on",on);mLab.textContent=on?"Pause the mehfil":"Play the mehfil";}
-  function fadeTo(v,done){clearInterval(fadeT);fadeT=setInterval(function(){var d=v-song.volume;if(Math.abs(d)<.03){song.volume=v;clearInterval(fadeT);done&&done();}else song.volume=Math.min(1,Math.max(0,song.volume+(d>0?.03:-.05)));},60);}
-  function play(){song.preload="auto";song.volume=0;return song.play().then(function(){ui(true);fadeTo(.7);});}
-  function pause(){fadeTo(0,function(){song.pause()});ui(false);}
-  mBtn.addEventListener("click",function(e){e.stopPropagation();off();if(!mBtn.classList.contains("is-on")){userPaused=false;play().catch(function(){})}else{userPaused=true;pause();}});
-  function firstTouch(e){if(e.target.closest&&e.target.closest("#musicToggle"))return;off();if(!userPaused&&song.paused)play().catch(function(){});}
-  function off(){["pointerdown","keydown","touchend"].forEach(function(ev){removeEventListener(ev,firstTouch,true)})}
-  ["pointerdown","keydown","touchend"].forEach(function(ev){addEventListener(ev,firstTouch,true)});
-  play().then(off).catch(function(){ui(false)});
+  // music: on by default. Plays at load if the browser allows; otherwise on the first tap, click or key.
+  var song=document.getElementById("song"),fab=document.getElementById("musicToggle"),fabLab=document.getElementById("musicLabel"),userPaused=false;
+  var unlockEvents=["click","touchend","keydown"];
+  function ui(on){fab.classList.toggle("is-on",on);if(on)fab.classList.remove("nudge");fabLab.textContent=on?"Music on":"Play music";fab.setAttribute("aria-label",on?"Turn music off":"Turn music on");fab.setAttribute("aria-pressed",String(on));}
+  song.addEventListener("play",function(){ui(true)});
+  song.addEventListener("pause",function(){ui(false)});
+  function fadeIn(){var n=0;song.volume=.05;var f=setInterval(function(){n++;var v=Math.min(.75,song.volume+.05);song.volume=v;if(v>=.75||n>20)clearInterval(f);},80);}
+  function play(){var p=song.play();return Promise.resolve(p).then(fadeIn);}
+  function detach(){unlockEvents.forEach(function(ev){removeEventListener(ev,unlock,true)})}
+  function unlock(e){if(e.target.closest&&e.target.closest("#musicToggle"))return;if(userPaused||!song.paused){detach();return;}play().then(detach).catch(function(){});}
+  unlockEvents.forEach(function(ev){addEventListener(ev,unlock,true)});
+  fab.addEventListener("click",function(){if(!song.paused){userPaused=true;song.pause();}else{userPaused=false;detach();play().catch(function(){});}});
+  play().then(detach).catch(function(){ui(false)});
   document.addEventListener("visibilitychange",function(){if(document.hidden&&!song.paused){song.pause();song.dataset.resume="1";}else if(!document.hidden&&song.dataset.resume){delete song.dataset.resume;if(!userPaused)song.play().catch(function(){});}});
 
   // share: a ready-to-send invitation message
