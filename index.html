@@ -329,7 +329,7 @@ html.lenis,html.lenis body{height:auto}
         <p>Your presence is the present. Your love and blessings are all we wish for, and we can't wait to celebrate with you in Dhar.</p>
         <div class="button-row">
           <a class="gold-button" href="https://maps.google.com/?q=JMD+Palace+Dhar" target="_blank" rel="noreferrer">Open in maps <svg class="ic" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
-          <a class="text-link" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Avani+%26+Ayush+%E2%80%94+Wedding&amp;dates=20261212T050000Z/20261213T123000Z&amp;location=JMD+Palace,+Dhar,+Madhya+Pradesh&amp;details=Mayera,+Haldi,+Ring+ceremony+%26+Sangeet+on+12+Dec.+Procession,+Reception+%26+Pheras+on+13+Dec." target="_blank" rel="noreferrer">Save the date <svg class="ic" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+          <a class="text-link" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Avani+%26+Ayush+%E2%80%94+Wedding&amp;dates=20261212T050000Z/20261213T123000Z&amp;location=JMD+Palace,+Dhar,+Madhya+Pradesh&amp;details=Mayra,+Haldi,+Ring+ceremony+%26+Sangeet+on+12+Dec.+Procession,+Reception+%26+Pheras+on+13+Dec." target="_blank" rel="noreferrer">Save the date <svg class="ic" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
         </div>
       </div>
       <div class="finale-caption">Till the last light <span>06 / 06</span></div>
@@ -361,7 +361,7 @@ html.lenis,html.lenis body{height:auto}
 <script>
 (function(){
   var events=[
-    ["12 DEC","10:30 AM","Mayera","Traditional mayera ceremony with family blessings","Pre-wedding"],
+    ["12 DEC","10:30 AM","Mayra","Traditional mayra ceremony with family blessings","Pre-wedding"],
     ["12 DEC","03:00 PM","Haldi Carnival","A vibrant splash of color, laughter & love","Pre-wedding"],
     ["12 DEC","07:00 PM","Ring ceremony & Glamorous Sangeet","An evening of music, dance & celebration","Pre-wedding"],
     ["13 DEC","10:30 AM","Procession","A grand celebration of joy & rhythm","Wedding day"],
@@ -381,7 +381,9 @@ html.lenis,html.lenis body{height:auto}
   }).join("");
 
   // countdown (wedding morning, IST)
-  var days=Math.max(0,Math.floor((new Date("2026-12-13T10:30:00+05:30")-new Date())/86400000));
+  // calendar days to 13 Dec, counted on the India date (IST = UTC+5:30)
+  var istToday=new Date(Date.now()+19800000),todayUTC=Date.UTC(istToday.getUTCFullYear(),istToday.getUTCMonth(),istToday.getUTCDate());
+  var days=Math.max(0,Math.round((Date.UTC(2026,11,13)-todayUTC)/86400000));
   var num=document.getElementById("countNum"),lab=document.getElementById("countLabel");
   if(new Date()>new Date("2026-12-14T00:00:00+05:30")){num.textContent="✦";lab.innerHTML="happily<br>ever after";}
   else if(days===0){num.textContent="✦";lab.innerHTML="today is<br>the day";}
@@ -453,7 +455,7 @@ html.lenis,html.lenis body{height:auto}
   // share: a ready-to-send invitation message
   var sMsg=document.getElementById("shareMsg"),sT,sheet=document.getElementById("shareSheet");
   var link="https://tinyurl.com/avani-weds-ayush";
-  var message="✨ You're invited ✨\n\nWith the blessings of our families,\n*Avani & Ayush*\nare beginning their forever 💍\n\n📅 12 & 13 December 2026\n📍 JMD Palace, Dhar (MP)\n\nMayera, Haldi, Sangeet and the Pheras. Two days of love, laughter and dhol 🎶\n\nYour presence would make our celebration complete 🙏\n\nOpen the invitation 👇\n"+link;
+  var message="✨ You're invited ✨\n\nWith the blessings of our families,\n*Avani & Ayush*\nare beginning their forever 💍\n\n📅 12 & 13 December 2026\n📍 JMD Palace, Dhar (MP)\n\nMayra, Haldi, Sangeet and the Pheras. Two days of love, laughter and dhol 🎶\n\nYour presence would make our celebration complete 🙏\n\nOpen the invitation 👇\n"+link;
   document.getElementById("shareBubble").textContent=message;
   document.getElementById("shareWa").href="https://api.whatsapp.com/send?text="+encodeURIComponent(message);
   function flash(t){sMsg.textContent=t;clearTimeout(sT);sT=setTimeout(function(){sMsg.textContent=""},2600);}
